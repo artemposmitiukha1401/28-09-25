@@ -17,7 +17,26 @@ void FillArr(T (&arr)[SIZE]) {
         arr[i] = rand() % (MAX_RAND - MIN_RAND + 1) + MIN_RAND;
     PrintArr(arr);
 }
-
+template <typename T, const size_t SIZE>
+void SortArr(T (&arr)[SIZE]) {
+    for (size_t i = 0; i < SIZE; i++) {
+        for (size_t j = SIZE - 1; j > i; j--) {
+            if (arr[j] < arr[j - 1])
+                std::swap(arr[j], arr[j - 1]);
+        }
+    }
+    PrintArr(arr);
+}
+template <typename T, const size_t SIZE>
+void SortArrInDescending(T (&arr)[SIZE]) {
+    for (size_t i = 0; i < SIZE; i++) {
+        for (size_t j = SIZE - 1; j > i; j--) {
+            if (arr[j] > arr[j - 1])
+                std::swap(arr[j], arr[j - 1]);
+        }
+    }
+    PrintArr(arr);
+}
 template <typename T, const size_t SIZE>
 int FindMaxOddIndex(T (&arr)[SIZE]) {
     int max_odd_value = 0;
@@ -131,6 +150,8 @@ int main() {
     int arr[SIZE];
     FillArr(arr);
     ShiftArray(arr);
+    SortArr(arr);
+    SortArrInDescending(arr);
 
     // 2. Найдите сумму элементов массива между двумя первыми нулями. Если двух нулей нет в
     // массиве, то выведите ноль.
